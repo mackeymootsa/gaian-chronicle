@@ -99,7 +99,7 @@
       a{color:#111}
     }
   </style>
-<link rel="stylesheet" href="atlas.css"><script src="atlas.js"></script></head>
+<link rel="stylesheet" href="atlas.css"><script src="atlas.js"></script><script src="sweden-map-data.js"></script><script src="siljan-map-data.js"></script></head>
 <body>
   <header class="hero">
     <div class="wrap">
@@ -123,7 +123,7 @@
             <h2>The route spine</h2>
             <span class="pill">Stockholm → Höga Kusten</span>
           </div>
-          <div id="routeMap"></div><div class="route-list" id="routeList"></div>
+          <div class="map-layout"><div id="routeMap"></div><div class="route-list" id="routeList"></div></div>
         </div>
       </div>
     </div>
@@ -357,17 +357,65 @@ document.getElementById('placeJump').setAttribute('aria-label',choose('Jump to a
     });
 
     
-    // Approximate geographic coordinates; not a road itinerary or boundary map.
+    
+    // Geographic overlay: locally bundled public-domain Natural Earth vectors.
+    // Approximate stop coordinates; story order, not road directions.
     const coords={stockholm:[59.33,18.07],solleron:[60.92,14.62],mora:[61.00,14.54],leksand:[60.73,15.00],falun:[60.60,15.62],sundborn:[60.65,15.78],rattvik:[60.89,15.12],sundsvall:[62.39,17.31],alno:[62.43,17.42],hogakusten:[63.07,18.35],skuleskogen:[63.11,18.50]};
-    const offsets=[[0,0],[-25,-8],[-14,-35],[-26,26],[4,32],[30,12],[22,-17],[-23,-10],[25,8],[-25,-5],[25,-18]];
-    const xy=([lat,lon])=>[43+(lon-14)*49,35+(63.4-lat)*88];
-    const mapTitle=choose('Explore the route','Utforska rutten','Досліджуйте маршрут');
-    const mapNote=choose('Select a numbered stop to open its story. Approximate locations; lines show story order, not roads.','Välj ett numrerat stopp för att öppna berättelsen. Ungefärliga lägen; linjerna visar berättelsens ordning, inte vägar.','Оберіть пронумеровану зупинку, щоб відкрити історію. Місця приблизні; лінії показують порядок оповіді, а не дороги.');
+    const offsets=[[25,2],[-29,-4],[-14,-42],[-24,34],[26,33],[43,2],[32,-35],[-25,-10],[29,9],[-27,-5],[30,-24]];
+    const xy=([lat,lon])=>[(lon-10)*55,(70-lat)*112];
+    const mapTitle=choose('Explore the geography','Utforska geografin','Досліджуйте географію');
+    const mapNote=choose('Select a numbered stop to open its story. Dots mark approximate locations; dashed lines connect the story order, not roads.','Välj ett numrerat stopp för att öppna berättelsen. Punkterna visar ungefärliga lägen; streckade linjer följer berättelsens ordning, inte vägar.','Оберіть пронумеровану зупинку, щоб відкрити її історію. Точки позначають приблизні місця, пунктирні лінії — порядок оповіді, а не дороги.');
+    const data=window.SwedenMapData;
     const points=places.map(p=>xy(coords[p.id]));
-    const lines=points.map(a=>a.join(',')).join(' ');
-    const pins=places.map((p,i)=>{const [x,y]=points[i], [dx,dy]=offsets[i],px=x+dx,py=y+dy;return '<path d="M'+x+' '+y+' L'+px+' '+py+'" class="map-grid"/><a href="#'+p.id+'" aria-label="'+(i+1)+'. '+p.n+'"><title>'+p.n+'</title><circle class="pin" cx="'+px+'" cy="'+py+'" r="13"/><text class="pin-text" x="'+px+'" y="'+py+'">'+(i+1)+'</text></a>';}).join('');
-    const grid=[60,61,62,63].map(lat=>{const y=xy([lat,14])[1];return '<path class="map-grid" d="M20 '+y+' H340"/><text x="22" y="'+(y-5)+'">'+lat+'°N</text>';}).join('');
-    document.getElementById('routeMap').innerHTML='<svg class="route-map" viewBox="0 0 360 425" role="group" aria-label="'+mapTitle+'"><title>'+mapTitle+'</title>'+grid+'<text x="24" y="24">↑ N</text><text x="27" y="180">Dalarna</text><text x="210" y="85">Höga Kusten</text><text x="190" y="400">Stockholm</text><polyline class="map-line" points="'+lines+'"/>'+pins+'</svg><p style="font-size:.86rem;color:var(--muted);margin:0 0 12px">'+mapNote+'</p>';
+    const lines=points.map(a=>a.map(v=>v.toFixed(1)).join(',')).join(' ');
+    const mapRoot=document.getElementById('routeMap');
+    if(!data || !data.countries.some(c=>c.id==='SWE')){
+      mapRoot.textContent=choose('The geographic overlay could not load. All stops remain available in the route list.','Kartlagret kunde inte laddas. Alla stopp finns kvar i ruttlistan.','Не вдалося завантажити географічний шар. Усі зупинки доступні у списку маршруту.');
+    }else{
+      const names={SWE:choose('Sweden','Sverige','Швеція'),NOR:choose('Norway','Norge','Норвегія'),FIN:choose('Finland','Finland','Фінляндія'),DNK:choose('Denmark','Danmark','Данія'),EST:choose('Estonia','Estland','Естонія'),LVA:choose('Latvia','Lettland','Латвія'),LTU:choose('Lithuania','Litauen','Литва')};
+      const countryLabelCoords={SWE:[65.8,17.1],NOR:[63.8,11.8],FIN:[65.1,26.5],DNK:[56.0,10.0],EST:[58.8,25.3],LVA:[56.8,25.0],LTU:[55.4,24.0]};
+      const geography=data.countries.map(c=>'<path class="country '+(c.id==='SWE'?'sweden':'neighbour')+'" d="'+c.path+'" fill-rule="evenodd"/>').join('')+data.lakes.map(l=>'<path class="map-lake" d="'+l.path+'" fill-rule="evenodd"/>').join('');
+      const labels=Object.entries(countryLabelCoords).map(([id,c])=>{const [x,y]=xy(c);return '<text class="country-label" x="'+x+'" y="'+y+'">'+names[id]+'</text>';}).join('');
+      const geographicNames=[
+        [[60.98,15.0],'Siljan'],[[58.9,13.3],'Vänern'],[[58.4,14.6],'Vättern'],[[59.45,16.9],'Mälaren'],
+        [[61.1,19.65],choose('Bothnian Sea','Bottenhavet','Ботнічне море')],[[57.5,20.0],choose('Baltic Sea','Östersjön','Балтійське море')],
+        [[65.25,22.9],choose('Bothnian Bay','Bottenviken','Ботнічна затока')]
+      ].map(([c,name])=>{const [x,y]=xy(c);return '<text class="water-label" x="'+x+'" y="'+y+'">'+name+'</text>';}).join('');
+      const routeLabels=[
+        [[59.1,17.9],'Stockholm'],[[61.45,14.8],'Dalarna'],[[62.1,17.5],'Sundsvall'],[[63.5,18.2],'Höga Kusten']
+      ].map(([c,name])=>{const [x,y]=xy(c);return '<text class="region-label" x="'+x+'" y="'+y+'">'+name+'</text>';}).join('');
+      const pins=places.map((p,i)=>{
+        const [x,y]=points[i], [dx,dy]=offsets[i],px=x+dx,py=y+dy;
+        return '<path d="M'+x+' '+y+' L'+px+' '+py+'" class="map-leader"/><circle class="actual-stop" cx="'+x+'" cy="'+y+'" r="3"/><a class="map-pin-link" href="#'+p.id+'" aria-label="'+(i+1)+'. '+p.n+'"><title>'+p.n+'</title><circle class="pin-hit" cx="'+px+'" cy="'+py+'" r="18"/><circle class="pin" cx="'+px+'" cy="'+py+'" r="12"/><text class="pin-text" x="'+px+'" y="'+py+'">'+(i+1)+'</text></a>';
+      }).join('');
+      const overviewStops=points.map(([x,y])=>'<circle class="overview-stop" cx="'+x+'" cy="'+y+'" r="5"/>').join('');
+      const views={
+        route:{label:choose('Full route','Hela rutten','Увесь маршрут'),box:'150 680 465 595'},
+        sweden:{label:choose('All Sweden','Hela Sverige','Уся Швеція'),box:'-10 55 960 1690'},
+        siljan:{label:choose('Siljan & Falun','Siljan & Falun','Сільян і Фалун'),box:'185 930 225 180'},
+        coast:{label:choose('High Coast','Höga Kusten','Високий берег'),box:'345 685 210 235'}
+      };
+      const buttons=Object.entries(views).map(([id,v])=>'<button type="button" class="map-view-button" data-map-view="'+id+'" aria-pressed="'+(id==='route')+'">'+v.label+'</button>').join('');
+      const countryKey=choose('Sweden','Sverige','Швеція'),routeKey=choose('Story route','Berättelserutt','Маршрут історії'),waterKey=choose('Water','Vatten','Вода');
+      mapRoot.innerHTML='<div class="map-toolbar" role="group" aria-label="'+mapTitle+'">'+buttons+'</div><svg class="route-map real-map" viewBox="'+views.route.box+'" role="group" aria-label="'+mapTitle+'"><title>'+mapTitle+'</title><g class="geography">'+geography+'</g><g class="country-labels">'+labels+'</g><g class="water-labels">'+geographicNames+'</g><g class="region-labels">'+routeLabels+'</g><polyline class="map-line" points="'+lines+'"/><g class="detail-pins">'+pins+'</g><g class="overview-pins">'+overviewStops+'</g><rect class="route-extent" x="150" y="680" width="465" height="595" rx="8"/></svg><div class="map-legend"><span><i class="map-swatch land"></i>'+countryKey+'</span><span><i class="map-swatch water"></i>'+waterKey+'</span><span><i class="map-swatch route"></i>'+routeKey+'</span><span>↑ N</span></div><p class="map-caption">'+mapNote+'</p><p class="map-attribution">'+choose('Map data:','Kartdata:','Картографічні дані:')+' <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · 1:50m / 1:10m (Siljan) · '+choose('generalized boundaries','generaliserade gränser','узагальнені межі')+'</p>';
+      const svg=mapRoot.querySelector('svg');
+      const setView=id=>{
+        if(!views[id])return;
+        svg.setAttribute('viewBox',views[id].box);
+        svg.dataset.view=id;
+        mapRoot.querySelectorAll('[data-map-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapView===id)));
+        // Hidden overview/detail layers should not leave keyboard focusable links.
+        const [left,top,width,height]=views[id].box.split(' ').map(Number);
+        svg.querySelectorAll('.map-pin-link').forEach((a,i)=>{
+          const [x,y]=points[i], [dx,dy]=offsets[i];
+          const visible=id!=='sweden'&&x+dx>=left&&x+dx<=left+width&&y+dy>=top&&y+dy<=top+height;
+          a.setAttribute('tabindex',visible?'0':'-1');
+        });
+        mapRoot.querySelector('.map-caption').textContent=id==='sweden'?choose('The dashed rectangle shows the trip area. Switch to Full route or a regional view to select numbered stops.','Den streckade rektangeln visar resans område. Välj Hela rutten eller en regional vy för numrerade stopp.','Пунктирний прямокутник показує район подорожі. Оберіть увесь маршрут або регіональний вигляд, щоб відкрити пронумеровані зупинки.'):mapNote;
+      };
+      mapRoot.querySelectorAll('[data-map-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.mapView)));
+      setView('route');
+    }
 
     jump.addEventListener('change', e => document.getElementById(e.target.value).scrollIntoView({behavior:'smooth', block:'start'}));
   </script>

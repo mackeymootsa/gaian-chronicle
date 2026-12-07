@@ -38,3 +38,42 @@
 .route-stop a{color:inherit;text-decoration:none}.route-stop a:hover{text-decoration:underline}
 #route,#places,.place-card{scroll-margin-top:110px}
 @media print{.atlas-nav{display:none!important}:root[data-theme=dark]{color-scheme:light;--paper:#fff;--paper2:#fff;--ink:#111;--muted:#333;--red:#8c3a28;--blue:#23566a;--atlas-panel:#fff;--atlas-fg:#111;--atlas-line:#bbb;--atlas-water:#eee;--atlas-bg:#fff;--atlas-route:#8c3a28}}
+
+/* Geographic atlas map, v1.2 — no remote tiles. */
+[data-page=vacation] .hero-grid{grid-template-columns:1fr;align-items:start}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(210px,1fr);gap:22px;align-items:start}
+.map-layout #routeMap{min-width:0}
+.map-layout .route-list{margin-top:0;gap:12px}
+.map-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.map-view-button{font:700 .82rem/1.3 system-ui,sans-serif;background:var(--atlas-panel);color:var(--atlas-fg);border:1px solid var(--atlas-line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.map-view-button[aria-pressed=true]{border-color:var(--atlas-accent);color:var(--atlas-accent)}
+.map-view-button:focus-visible,.map-pin-link:focus-visible{outline:2px solid var(--atlas-accent);outline-offset:3px}
+:root{--map-sweden:#b7c8a9;--map-neighbour:#d4d7cc;--map-border:#899787;--map-label:#344a3c;--map-water-label:#426c78}
+:root[data-theme=dark]{--map-sweden:#344e3e;--map-neighbour:#25312c;--map-border:#738577;--map-label:#d3e2d2;--map-water-label:#a0bfca}
+.real-map{height:clamp(320px,64vw,590px);width:100%;background:var(--atlas-water);margin:8px 0}
+.real-map .country{fill:var(--map-neighbour);stroke:var(--map-border);stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.real-map .country.sweden{fill:var(--map-sweden);stroke-width:1}
+.real-map .map-lake{fill:var(--atlas-water);stroke:none}
+.real-map .country-label{font-size:23px;letter-spacing:1px;font-weight:650;fill:var(--map-label);text-anchor:middle;paint-order:stroke;stroke:var(--map-neighbour);stroke-width:2px}
+.real-map .water-label{font-size:13px;font-style:italic;fill:var(--map-water-label);text-anchor:middle}
+.real-map .region-label{font-size:14px;font-weight:600;fill:var(--map-label);text-anchor:middle;paint-order:stroke;stroke:var(--map-sweden);stroke-width:3px;stroke-linejoin:round}
+.real-map .map-line{stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.real-map .map-leader{stroke:var(--atlas-route);stroke-width:.75;opacity:.8;vector-effect:non-scaling-stroke}
+.real-map .actual-stop,.real-map .overview-stop{fill:var(--atlas-route)}
+.real-map .pin-hit{fill:transparent;stroke:none;pointer-events:all}
+.real-map .pin{stroke-width:1.6;vector-effect:non-scaling-stroke}
+.real-map .pin-text{font-size:12px;pointer-events:none}
+.real-map .overview-pins,.real-map .route-extent{display:none}
+.real-map[data-view=sweden] .detail-pins,.real-map[data-view=sweden] .region-labels{display:none}
+.real-map[data-view=sweden] .overview-pins,.real-map[data-view=sweden] .route-extent{display:inline}
+.real-map .route-extent{fill:none;stroke:var(--atlas-route);stroke-width:1.5;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.real-map[data-view=siljan] .country-labels,.real-map[data-view=coast] .country-labels{display:none}
+.real-map[data-view=siljan] .region-labels,.real-map[data-view=coast] .region-labels{display:none}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--atlas-muted);font:12px/1.4 system-ui,sans-serif;margin:8px 0}
+.map-legend span{display:inline-flex;align-items:center;gap:5px}
+.map-swatch{display:inline-block;width:16px;height:10px;border:1px solid var(--map-border);border-radius:2px}
+.map-swatch.land{background:var(--map-sweden)}.map-swatch.water{background:var(--atlas-water)}.map-swatch.route{height:0;border:0;border-top:2px dashed var(--atlas-route);border-radius:0}
+.map-caption,.map-attribution{font-size:.84rem;color:var(--muted);margin:8px 0}
+@media(max-width:720px){.map-layout{grid-template-columns:1fr;gap:15px}.map-layout .route-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.route-title{flex-wrap:wrap}.real-map{height:clamp(320px,105vw,540px)}}
+@media(max-width:390px){.map-layout .route-list{grid-template-columns:1fr}}
+@media print{.map-toolbar{display:none}.real-map{height:400px}:root[data-theme=dark]{--map-sweden:#cbd8be;--map-neighbour:#eee;--map-border:#777;--map-label:#222;--map-water-label:#555}}

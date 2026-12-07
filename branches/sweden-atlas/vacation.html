@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sweden, layer by layer — Vacation Story V1</title>
+  <style>
+    :root{
+      --paper:#f7f0df;
+      --paper2:#fffaf0;
+      --ink:#27201a;
+      --muted:#6f6256;
+      --red:#9f3328;
+      --red2:#c95b4d;
+      --blue:#2c6170;
+      --green:#5c6f45;
+      --gold:#bc8840;
+      --stone:#d9cfbf;
+      --shadow:0 20px 45px rgba(80,55,35,.16);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(201,91,77,.18), transparent 26rem),
+        radial-gradient(circle at 90% 15%, rgba(44,97,112,.16), transparent 24rem),
+        linear-gradient(180deg, var(--paper2), var(--paper));
+      color:var(--ink);
+      line-height:1.55;
+    }
+    a{color:var(--blue); text-decoration-thickness:1px; text-underline-offset:3px}
+    .wrap{width:min(1180px, calc(100% - 32px)); margin:auto}
+    header.hero{padding:54px 0 28px}
+    .kicker{display:inline-flex; gap:.55rem; align-items:center; padding:.45rem .75rem; border:1px solid rgba(159,51,40,.28); border-radius:999px; color:var(--red); background:rgba(255,250,240,.66); font-weight:750; letter-spacing:.02em; font-size:.88rem}
+    h1{font-family: Georgia, "Times New Roman", serif; font-size:clamp(2.35rem, 8vw, 6.4rem); line-height:.92; letter-spacing:-.055em; margin:.9rem 0 .7rem; max-width:980px}
+    .subtitle{font-size:clamp(1.05rem, 2.5vw, 1.42rem); max-width:820px; color:var(--muted)}
+    .hero-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:28px; align-items:end; margin-top:32px}
+    .intro-card,.route-card,.place-card,.section-card{background:rgba(255,250,240,.72); border:1px solid rgba(80,55,35,.14); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
+    .intro-card p{margin:.4rem 0 0; font-size:1.05rem}
+    .quote{font-family:Georgia,serif; font-size:1.5rem; line-height:1.2; color:var(--red); margin:0 0 .7rem}
+    .route-card{position:relative; overflow:hidden}
+    .route-card:before{content:""; position:absolute; inset:-60px -80px auto auto; width:220px; height:220px; background:rgba(92,111,69,.12); border-radius:50%}
+    .route-title{display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px}
+    .route-title h2{font:700 1.2rem/1.15 Georgia,serif; margin:0}
+    .pill{display:inline-flex; align-items:center; gap:.4rem; padding:.36rem .65rem; border-radius:999px; background:rgba(44,97,112,.1); color:var(--blue); font-weight:750; font-size:.82rem; white-space:nowrap}
+    .route-list{display:grid; gap:9px; margin-top:14px}
+    .route-stop{display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start}
+    .dot{height:22px; width:22px; border-radius:50%; background:var(--red); color:white; display:grid; place-items:center; font-size:.72rem; font-weight:800; margin-top:2px; box-shadow:0 0 0 6px rgba(159,51,40,.11)}
+    .route-stop strong{display:block}
+    .route-stop span{color:var(--muted); font-size:.94rem}
+    nav.sticky{position:sticky; top:0; z-index:10; backdrop-filter:blur(16px); background:rgba(247,240,223,.82); border-block:1px solid rgba(80,55,35,.12)}
+    .nav-inner{display:flex; gap:10px; align-items:center; justify-content:space-between; padding:10px 0; overflow:auto}
+    .tabs{display:flex; gap:8px; min-width:max-content}
+    .tabs a,.button{border:1px solid rgba(80,55,35,.16); background:rgba(255,250,240,.72); padding:.58rem .8rem; border-radius:999px; color:var(--ink); text-decoration:none; font-weight:750; font-size:.92rem}
+    .tabs a:hover,.button:hover{background:#fff}
+    .controls{display:flex; gap:8px; align-items:center}
+    select{border:1px solid rgba(80,55,35,.18); background:#fffaf0; border-radius:999px; padding:.58rem .8rem; font-weight:700; color:var(--ink)}
+    main{padding:30px 0 64px}
+    section{margin:42px 0}
+    .section-head{display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:18px}
+    .section-head h2{font:700 clamp(1.8rem, 4vw, 3.4rem)/.98 Georgia,serif; letter-spacing:-.035em; margin:0}
+    .section-head p{max-width:600px; color:var(--muted); margin:.3rem 0 0}
+    .legend{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{display:inline-flex; align-items:center; gap:.35rem; padding:.34rem .55rem; border-radius:999px; background:rgba(217,207,191,.52); color:#53493f; font-size:.78rem; font-weight:800}
+    .grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px}
+    .place-card{position:relative; overflow:hidden; padding:0}
+    .place-top{padding:22px 22px 16px; border-bottom:1px solid rgba(80,55,35,.12); background:linear-gradient(135deg, rgba(255,250,240,.92), rgba(247,240,223,.7))}
+    .place-top h3{font:700 2rem/.98 Georgia,serif; letter-spacing:-.03em; margin:.2rem 0 .35rem}
+    .place-top .identity{color:var(--red); font-weight:850; font-size:1.02rem}
+    .place-body{padding:20px 22px 22px}
+    .mini-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:900; margin-bottom:.35rem}
+    .story{font-size:1.01rem; margin:.2rem 0 1rem}
+    .stack{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:12px 0 16px}
+    .stack div{border:1px solid rgba(80,55,35,.12); border-radius:14px; padding:9px 10px; background:rgba(255,250,240,.62)}
+    .stack b{display:block; font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+    .chips{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 15px}
+    .chip{background:rgba(44,97,112,.10); color:#254f5b; border:1px solid rgba(44,97,112,.14); padding:.34rem .55rem; border-radius:999px; font-size:.82rem; font-weight:800}
+    details{border-top:1px dashed rgba(80,55,35,.22); padding-top:12px; margin-top:12px}
+    summary{cursor:pointer; color:var(--blue); font-weight:850}
+    .notice{margin:.75rem 0 0; padding:12px 14px; border-left:4px solid var(--gold); background:rgba(188,136,64,.11); border-radius:0 14px 14px 0}
+    .sources{display:grid; gap:10px; margin-top:14px; font-size:.88rem}
+    .source-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+    .source-links a{font-size:.8rem; padding:.28rem .5rem; border:1px solid rgba(44,97,112,.16); border-radius:999px; background:rgba(44,97,112,.08); text-decoration:none; font-weight:800}
+    .collection{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+    .tile{padding:18px; border-radius:20px; border:1px solid rgba(80,55,35,.13); background:rgba(255,250,240,.68)}
+    .tile h3{font:700 1.25rem/1.05 Georgia,serif; margin:.2rem 0 .5rem}
+    .tile p{margin:0; color:var(--muted)}
+    footer{padding:38px 0; color:var(--muted); border-top:1px solid rgba(80,55,35,.12)}
+    .print-note{display:none}
+    @media (max-width:850px){.hero-grid,.grid,.collection{grid-template-columns:1fr}.section-head{display:block}.stack{grid-template-columns:1fr} h1{letter-spacing:-.04em}}
+    @media print{
+      nav.sticky,.controls,.button{display:none!important}
+      body{background:#fff;color:#111}
+      .intro-card,.route-card,.place-card,.section-card,.tile{box-shadow:none; break-inside:avoid; background:#fff}
+      .print-note{display:block}
+      a{color:#111}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="kicker">🇸🇪 Vacation Story V1 · Sweden, layer by layer</span>
+      <h1>A map of love for Swedish places</h1>
+      <p class="subtitle">A family-friendly story atlas from Stockholm through Siljan, Mora, Dalarna, Sundsvall, Alnö and Höga Kusten — not the full Gaian map yet, just the warm Swedish doorway.</p>
+      <div class="hero-grid">
+        <div class="intro-card">
+          <p class="quote">“Every place has its own way of being Sweden.”</p>
+          <p>This little V1 treats each stop as a loved, layered place: where it belongs officially, what it remembers, what symbols it carries, and what to notice with care.</p>
+          <div class="legend">
+            <span class="tag">🧭 official stack</span>
+            <span class="tag">🔥 memory</span>
+            <span class="tag">🎨 symbols</span>
+            <span class="tag">👣 what to notice</span>
+            <span class="tag">🏛️ visit / learn more</span>
+          </div>
+        </div>
+        <div class="route-card" id="route">
+          <div class="route-title">
+            <h2>The route spine</h2>
+            <span class="pill">Stockholm → Höga Kusten</span>
+          </div>
+          <div class="route-list" id="routeList"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky">
+    <div class="wrap nav-inner">
+      <div class="tabs">
+        <a href="#route">Route</a>
+        <a href="#places">Places</a>
+        <a href="#patterns">Story patterns</a>
+        <a href="#sources">Sources</a>
+      </div>
+      <div class="controls">
+        <select id="placeJump" aria-label="Jump to a place"></select>
+        <button class="button" onclick="window.print()">Print</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="places">
+      <div class="section-head">
+        <div>
+          <h2>Places from the vacation</h2>
+          <p>Each card is written as a family story: simple enough to show, layered enough to feel why the place matters.</p>
+        </div>
+      </div>
+      <div class="grid" id="cards"></div>
+    </section>
+
+    <section id="patterns">
+      <div class="section-head">
+        <div>
+          <h2>What the route teaches</h2>
+          <p>The route is not only a list of stops. It is a sequence of Swedish place-forms: lake, ritual, art, extraction, home, forest industry, island, and deep time.</p>
+        </div>
+      </div>
+      <div class="collection">
+        <div class="tile"><span class="tag">🌊 Lake Sweden</span><h3>Siljan as mirror</h3><p>Sollerön, Mora, Leksand and Rättvik make the lake into memory: islands, piers, rituals, folk dress, church boats and summer light.</p></div>
+        <div class="tile"><span class="tag">🎨 Image Sweden</span><h3>How Sweden pictures itself</h3><p>Zorn, Dala horses, midsummer and Carl/Karin Larsson show how local Dalarna images became national imagination.</p></div>
+        <div class="tile"><span class="tag">⛏️ Extraction Sweden</span><h3>Beauty with a scar</h3><p>Falun shows how a mine became pigment, houses, heritage and colour — a wound that also became one of Sweden’s most familiar faces.</p></div>
+        <div class="tile"><span class="tag">🪵 Forest industry Sweden</span><h3>Wood, fire, stone</h3><p>Sundsvall turns forest into timber, timber into money, fire into stone, and industry into an urban identity.</p></div>
+        <div class="tile"><span class="tag">🏝️ Island Sweden</span><h3>Attachment and apartness</h3><p>Alnö shares official layers with Sundsvall, but its island name, bridge, coast and geology give it a different soul.</p></div>
+        <div class="tile"><span class="tag">🪨 Deep-time Sweden</span><h3>The Earth rises</h3><p>Höga Kusten and Skuleskogen let Sweden stop being only a country and become ice, sea, uplift, forest, rock and awe.</p></div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>Source notes</h2>
+            <p>This V1 is a lovingly written prototype, not a final museum-reviewed guide. It uses stable public/official sources where possible and should be refined later with museums, local archives and municipality pages.</p>
+          </div>
+        </div>
+        <div class="sources" id="sourceList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Sweden, layer by layer — Vacation Story V1.</strong> A first family-showable story atlas. Built as a single offline HTML file.</p>
+      <p class="print-note">Printed from the single-file prototype.</p>
+    </div>
+  </footer>
+
+  <script>
+    const places = [
+      {
+        id:'stockholm', n:'Stockholm', sub:'The starting point: city, water, power, everyday life', icon:'🌉', route:'departure / home base',
+        stack:{Kommun:'Stockholms kommun', Region:'Region Stockholm', Län:'Stockholms län', Landskap:'Uppland + Södermanland', Landsdel:'Svealand'},
+        story:'Stockholm is the route’s everyday origin: islands, bridges, water, capital power, neighborhoods, trains and family life. It is the place you leave from, but also the place that teaches you to read Sweden in layers — city, region, county, historical provinces, water, memory and movement.',
+        chips:['capital','water city','bridges','Svealand','home base'],
+        notice:'Notice how Stockholm is both very official and very intimate: parliament and agencies, but also your own street, your own commute, your own way home.',
+        question:'How can a capital still be read as many small places rather than one big centre?',
+        links:[['Visit Stockholm','https://www.visitstockholm.com/']]
+      },
+      {
+        id:'solleron', n:'Sollerön / Siljan', sub:'The lake island where Dalarna becomes old and close', icon:'🌊', route:'lake island / Dalarna threshold',
+        stack:{Kommun:'Mora kommun', Region:'Region Dalarna', Län:'Dalarnas län', Landskap:'Dalarna', Landsdel:'Svealand'},
+        story:'Sollerön sits in Lake Siljan and feels like a soft entrance into older Dalarna: island roads, water, farms, church memory and Viking-age traces. The place is not loud; it teaches Sweden through lake light and the feeling that history is under the grass.',
+        chips:['Siljan','island','Viking traces','Dalarna','lake memory'],
+        notice:'Notice the double island feeling: surrounded by water, but also surrounded by stories — lake, farms, graves, church, Mora nearby.',
+        question:'What makes an island feel old even when everyday life continues normally?',
+        links:[['Wessex Archaeology: Sollerön Viking Age site','https://www.wessexarch.co.uk/news/solleron-sweden-discovering-secrets-viking-age-site'],['Sollerön overview','https://en.wikipedia.org/wiki/Soller%C3%B6n']]
+      },
+      {
+        id:'mora', n:'Mora', sub:'Where Dalarna becomes Sweden', icon:'🎨', route:'folk image / national imagination',
+        stack:{Kommun:'Mora kommun', Region:'Region Dalarna', Län:'Dalarnas län', Landskap:'Dalarna', Landsdel:'Svealand'},
+        story:'Mora is not only a town by Siljan. It is one of the places where local Dalarna culture became national Swedish imagery: Anders Zorn, midsummer scenes, Dala horses from nearby Nusnäs, Vasaloppet, folk dress, lake light and red houses.',
+        chips:['Zorn','Dala horse','Vasaloppet','midsummer','Siljan'],
+        notice:'Notice how local things become national symbols: a painted horse, a midsummer dance, a ski race, a lake town, a painter returning home.',
+        question:'When does living local culture become national symbol — and what should stay alive behind the symbol?',
+        links:[['Nationalmuseum: Midsummer Dance','https://collection.nationalmuseum.se/en/collection/item/18607/'],['Nils Olsson Dala horses','https://www.visitdalarna.se/en/do/shopping/nils-olsson-dala-horses'],['Vasaloppet history','https://vasaloppet.se/en/about-us/history/']]
+      },
+      {
+        id:'leksand', n:'Leksand', sub:'Midsummer as a living engine', icon:'🌼', route:'ritual / gathering / summer',
+        stack:{Kommun:'Leksands kommun', Region:'Region Dalarna', Län:'Dalarnas län', Landskap:'Dalarna', Landsdel:'Svealand'},
+        story:'Leksand’s midsummer is not just an event. It is Sweden gathering itself through flowers, fiddlers, maypole, church boats, folk dress, children, songs and repetition. It is ritual as place-memory: summer performed again so it stays alive.',
+        chips:['midsummer','church boats','fiddlers','Siljan','folk dress'],
+        notice:'Notice the rhythm: people arrive, the maypole rises, songs repeat, children learn, visitors watch, locals carry the ritual forward.',
+        question:'When does a tradition remain alive, and when does it become only performance?',
+        links:[['Visit Dalarna: Midsummer dream awaits','https://www.visitdalarna.se/en/article/midsummer-dream-awaits'],['Midsummer in Dalarna','https://www.visitdalarna.se/en/events/midsummer']]
+      },
+      {
+        id:'falun', n:'Falun Gruva', sub:'The mine that gave Sweden a colour', icon:'⛏️', route:'extraction / pigment / world heritage',
+        stack:{Kommun:'Falu kommun', Region:'Region Dalarna', Län:'Dalarnas län', Landskap:'Dalarna', Landsdel:'Svealand'},
+        story:'Falun is beauty with a scar. Copper mining shaped labour, wealth, danger, the town, and eventually Falu red — the colour that helped make Swedish cottages and barns look Swedish. A hole in the ground became pigment, memory and world heritage.',
+        chips:['copper mine','Falu red','World Heritage','labour','Dalarna'],
+        notice:'Notice the moral twist: the cozy red house colour comes from an extractive landscape. The atlas should love the beauty while remembering the wound.',
+        question:'Can a wound become heritage without forgetting the wound?',
+        links:[['UNESCO: Mining Area of Falun','https://whc.unesco.org/en/list/1027/'],['Falu Gruva: Falu Rödfärg','https://www.falugruva.se/en/moderninalltimes/'],['Falu Rödfärg: the pigment','https://falurodfarg.com/en/about/the-unique-pigment/']]
+      },
+      {
+        id:'sundborn', n:'Sundborn / Carl Larsson-gården', sub:'The Swedish home made visible', icon:'🏡', route:'home / art / domestic imagination',
+        stack:{Kommun:'Falu kommun', Region:'Region Dalarna', Län:'Dalarnas län', Landskap:'Dalarna', Landsdel:'Svealand'},
+        story:'Carl and Karin Larsson’s home at Lilla Hyttnäs in Sundborn is not only a house museum. It is a place where domestic life, craft, colour, family, textiles, painting and interior design helped form an image of the Swedish home.',
+        chips:['Carl Larsson','Karin Larsson','Lilla Hyttnäs','home','craft'],
+        notice:'Notice that “home” can become cultural memory. A room, a colour, a chair, a textile, a family scene — all can become part of how a country imagines itself.',
+        question:'How does a private home become public imagination?',
+        links:[['Carl Larsson-gården official','https://carllarsson.se/']]
+      },
+      {
+        id:'rattvik', n:'Rättvik / Långbryggan', sub:'The pier that walks into Siljan', icon:'🚶', route:'gesture / lake / horizon',
+        stack:{Kommun:'Rättviks kommun', Region:'Region Dalarna', Län:'Dalarnas län', Landskap:'Dalarna', Landsdel:'Svealand'},
+        story:'Rättvik’s Långbryggan turns the lake into a ritual movement: walk out, feel the boards, look back at land, look forward over Siljan. Some places do not need a dramatic story; they give people a gesture to repeat.',
+        chips:['Långbryggan','Siljan','walk','summer','horizon'],
+        notice:'Notice how simple infrastructure can become memory. A pier is just wood — until everyone walks it, photographs it, returns to it, and teaches children to do the same.',
+        question:'Can a place be remembered through a repeated gesture rather than a dramatic event?',
+        links:[['Visit Dalarna: Långbryggan','https://www.visitdalarna.se/en/do/attractions/langbryggan'],['Rättvik municipality: Långbryggan','https://www.rattvik.se/uppleva-och-gora/sevardheter/langbryggan.html']]
+      },
+      {
+        id:'sundsvall', n:'Sundsvall / Stenstan', sub:'The forest city that burned into stone', icon:'🔥', route:'timber / fire / stone city',
+        stack:{Kommun:'Sundsvalls kommun', Region:'Region Västernorrland', Län:'Västernorrlands län', Landskap:'Medelpad', Landsdel:'Norrland'},
+        story:'Sundsvall teaches transformation: forest became timber, timber became money, a wooden city burned in 1888, and the new centre rose in stone. Stenstan is not just pretty architecture; it is fire memory, forest wealth and civic rebuilding.',
+        chips:['1888 fire','Stenstan','timber','sawmills','Medelpad'],
+        notice:'Look up at the façades. The city is telling you: catastrophe happened here, and rebuilding became identity.',
+        question:'What did the forest pay for in this city?',
+        links:[['Destination Sundsvall: Stenstan','https://destinationsundsvall.se/english/destination/see-and-do/stenstan']]
+      },
+      {
+        id:'alno', n:'Alnö / Alnön', sub:'The island with volcanic bones and a stubborn name', icon:'🏝️', route:'island / name / geology',
+        stack:{Kommun:'Sundsvalls kommun', Region:'Region Västernorrland', Län:'Västernorrlands län', Landskap:'Medelpad', Landsdel:'Norrland'},
+        story:'Alnö shares official layers with Sundsvall, but it is not the same story. It has island identity, a bridge to the mainland, local naming tension — Alnö or Alnön — sawmill-coast memory, and a geological signature strong enough to give the rock alnöit its name.',
+        chips:['island','Alnö / Alnön','bridge','alnöit','coast'],
+        notice:'Notice the lesson: two places can share the same administrative stack and still have completely different souls.',
+        question:'What makes an island remain itself after a bridge?',
+        links:[['Mindat: Alnö Complex','https://www.mindat.org/loc-9421.html'],['Alnö Complex overview','https://www.alexstrekeisen.it/english/pluto/alno.php']]
+      },
+      {
+        id:'hogakusten', n:'Höga Kusten / Skuleberget', sub:'Where the Earth rises into view', icon:'⛰️', route:'deep time / land uplift / coast',
+        stack:{Kommun:'Kramfors / Örnsköldsvik area', Region:'Region Västernorrland', Län:'Västernorrlands län', Landskap:'Ångermanland', Landsdel:'Norrland'},
+        story:'Höga Kusten changes the scale. Here Sweden is not first a country or a tourist destination, but ice, sea, rock, forest and uplift. The old shoreline is high above today’s sea, and the landscape makes deep time visible in the body.',
+        chips:['UNESCO','land uplift','Skuleberget','Ångermanland','coast'],
+        notice:'Notice how awe works here: you do not only understand the land uplift with your head — you feel it in your legs, lungs and eyes.',
+        question:'What happens when a landscape teaches time larger than human memory?',
+        links:[['Höga Kusten: Nature & World Heritage','https://www.hogakusten.com/en/nature-world-heritage'],['UNESCO: High Coast / Kvarken Archipelago','https://whc.unesco.org/en/list/898/']]
+      },
+      {
+        id:'skuleskogen', n:'Skuleskogen / Slåttdalsskrevan', sub:'The crack in the rock', icon:'🪨', route:'forest / gorge / bodily awe',
+        stack:{Kommun:'Örnsköldsviks kommun area', Region:'Region Västernorrland', Län:'Västernorrlands län', Landskap:'Ångermanland', Landsdel:'Norrland'},
+        story:'Skuleskogen is the route’s final bodily lesson: forest, stone, height, sea, and Slåttdalsskrevan — the dramatic crack with vertical rock walls. It feels less like “visiting an attraction” and more like walking through Sweden’s geological memory.',
+        chips:['national park','Slåttdalsskrevan','forest','views','deep time'],
+        notice:'Notice the silence inside the crack, the scale of the walls, and how quickly a human body becomes small in front of stone.',
+        question:'Can a walk through rock make a family feel deep time together?',
+        links:[['Swedish National Parks: Skuleskogen','https://www.sverigesnationalparker.se/en/parks/skuleskogen-national-park/'],['Höga Kusten: Skuleskogen National Park','https://www.hogakusten.com/en/experiences/nature-outdoor/skuleskogen-national-park']]
+      }
+    ];
+
+    const routeList = document.getElementById('routeList');
+    const cards = document.getElementById('cards');
+    const jump = document.getElementById('placeJump');
+    const sourceList = document.getElementById('sourceList');
+
+    places.forEach((p, i) => {
+      const stop = document.createElement('div');
+      stop.className = 'route-stop';
+      stop.innerHTML = `<div class="dot">${i+1}</div><div><strong>${p.icon} ${p.n}</strong><span>${p.route}</span></div>`;
+      routeList.appendChild(stop);
+
+      const opt = document.createElement('option'); opt.value = p.id; opt.textContent = p.n; jump.appendChild(opt);
+
+      const card = document.createElement('article');
+      card.className = 'place-card';
+      card.id = p.id;
+      const stack = Object.entries(p.stack).map(([k,v]) => `<div><b>${k}</b>${v}</div>`).join('');
+      const chips = p.chips.map(c => `<span class="chip">${c}</span>`).join('');
+      const links = p.links.map(([label,href]) => `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`).join('');
+      card.innerHTML = `
+        <div class="place-top">
+          <span class="tag">${p.icon} stop ${i+1}</span>
+          <h3>${p.n}</h3>
+          <div class="identity">${p.sub}</div>
+        </div>
+        <div class="place-body">
+          <div class="mini-label">Story</div>
+          <p class="story">${p.story}</p>
+          <div class="mini-label">Official stack</div>
+          <div class="stack">${stack}</div>
+          <div class="mini-label">Memory / symbol words</div>
+          <div class="chips">${chips}</div>
+          <div class="notice"><strong>What to notice:</strong> ${p.notice}</div>
+          <details>
+            <summary>Family question</summary>
+            <p>${p.question}</p>
+          </details>
+          <div class="source-links">${links}</div>
+        </div>`;
+      cards.appendChild(card);
+
+      const src = document.createElement('div');
+      src.innerHTML = `<strong>${p.n}:</strong> ${links}`;
+      sourceList.appendChild(src);
+    });
+
+    jump.addEventListener('change', e => document.getElementById(e.target.value).scrollIntoView({behavior:'smooth', block:'start'}));
+  </script>
+</body>
+</html>

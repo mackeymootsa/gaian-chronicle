@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="explorer">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -60,13 +60,13 @@
   @media(max-width:860px){.explorer{grid-template-columns:1fr}.band .inner{grid-template-columns:1fr;gap:8px}.symbol-grid,.special-grid{grid-template-columns:1fr}.mini-grid,.explain-grid{grid-template-columns:1fr}.mini-col{border-left:0;border-top:1px solid var(--line-soft)}.mini-col:first-child{border-top:0}.topbar .bar{align-items:flex-start}.bar-controls{width:100%}.control{width:100%;align-items:flex-start;flex-direction:column}select{width:100%}header.hero{padding-top:54px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-</head>
+<link rel="stylesheet" href="atlas.css"><script src="atlas.js"></script></head>
 <body>
 <nav class="topbar" aria-label="Page controls">
   <div class="bar">
     <div class="brand">Sweden Layer Explorer</div>
     <div class="bar-controls">
-      <label class="control"><span data-i18n="languageLabel">Language</span><select id="langSelect"><option value="en">English</option><option value="sv">Svenska</option><option value="uk">Українська</option></select></label>
+      
       <label class="control"><span data-i18n="placeLabel">Place</span><select id="placeSelect"></select></label>
     </div>
   </div>
@@ -186,8 +186,9 @@ const counties = [
 const landGroups = {Götaland:["Skåne","Blekinge","Halland","Småland","Öland","Gotland","Östergötland","Västergötland","Dalsland","Bohuslän"],Svealand:["Uppland","Södermanland","Närke","Västmanland","Värmland","Dalarna"],Norrland:["Gästrikland","Hälsingland","Härjedalen","Jämtland","Medelpad","Ångermanland","Västerbotten","Norrbotten","Lappland"]};
 const symbolRows = ["Uppland","Medelpad","Dalarna","Gotland","Västergötland","Skåne","Lappland"];
 
-let lang = localStorage.getItem('swedenLayerLang') || 'en';
-let selected = localStorage.getItem('swedenLayerPlace') || 'sundsvall';
+let lang = Atlas.lang;
+let selected = Atlas.get('swedenLayerPlace') || 'sundsvall';
+if (!places[selected]) selected='sundsvall';
 function t(k){return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k}
 function loc(obj){return (obj && (obj[lang] || obj.en || obj.sv || obj.uk)) || obj || ""}
 function esc(s){return String(s ?? "").replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -199,7 +200,7 @@ function layerKind(layer){ return {place:'surface',district:'appointed',kommun:'
 function renderI18n(){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML=t(el.getAttribute('data-i18n')); });
-  document.getElementById('langSelect').value = lang;
+
 }
 function populatePlaces(){
   const sel = document.getElementById('placeSelect'); sel.innerHTML='';
@@ -245,8 +246,7 @@ function renderPlace(){
 }
 function renderAll(){renderI18n(); populatePlaces(); renderPlace();}
 
-document.getElementById('langSelect').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('swedenLayerLang',lang);renderAll();});
-document.getElementById('placeSelect').addEventListener('change',e=>{selected=e.target.value;localStorage.setItem('swedenLayerPlace',selected);renderPlace();});
+document.getElementById('placeSelect').addEventListener('change',e=>{selected=e.target.value;Atlas.set('swedenLayerPlace',selected);renderPlace();});
 renderAll();
 </script>
 </body>

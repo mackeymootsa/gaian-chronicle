@@ -6,9 +6,13 @@ Learning to read places through their overlapping administrative, cultural, hist
 
 - [Landing page](index.html)
 - [Sweden Layer Explorer](explorer.html) — interactive guide in English, Swedish and Ukrainian.
-- [Vacation Story](vacation.html) — a story atlas from Stockholm to Höga Kusten, in English.
+- [Vacation Story](vacation.html) — a story atlas from Stockholm to Höga Kusten, in English, Swedish and Ukrainian.
 
 The guides are educational prototypes, not official boundary products or museum-reviewed accounts. Corrections and local knowledge are welcome.
+
+## Version 1.1
+
+All three pages share a language preference (browser language on first visit, with English fallback), a dark-by-default theme with a light-mode option, and navigation. The vacation guide includes a clickable schematic map using approximate locations and story order, not road directions. Place names and original source-link titles remain in their original languages where useful. Preferences are stored locally; no tracking or account is required. The pages use shared local CSS/JS and the Explorer retains its optional external Google Fonts.
 
 ## Sharing
 

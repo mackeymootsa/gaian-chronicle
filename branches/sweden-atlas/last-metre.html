@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-page="last-metre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>The last metre · Family Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script src="atlas.js"></script>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: var(--atlas-fg); background: var(--atlas-bg); font: 1.15rem/1.5 Georgia, serif }
+    main { width: min(94%, 53rem); margin: 2rem auto 3rem }
+    header, .caption { text-align: center }
+    .label, footer { font: 500 .78rem/1.5 system-ui, sans-serif; color: var(--atlas-muted) }
+    .label { text-transform: uppercase; letter-spacing: .16em }
+    h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); letter-spacing: -.04em; font-weight: normal; line-height: 1.08; margin: .4rem 0 1.25rem }
+    figure { background: var(--atlas-panel); border: 1px solid var(--atlas-line); border-radius: .75rem; overflow: hidden; margin: 0 }
+    svg { width: 100%; display: block; overflow: hidden }
+    .caption { padding: clamp(1rem, 3vw, 1.65rem) 5% }
+    p { margin: 0 auto; max-width: 57ch; text-wrap: pretty }
+    .question { font-size: clamp(1.3rem, 3.6vw, 1.9rem); line-height: 1.22; text-wrap: balance; margin-top: .5rem }
+    button { font: 600 .97rem/1.4 system-ui, sans-serif; min-height: 46px; cursor: pointer; color: var(--atlas-bg); background: var(--atlas-accent); padding: .7rem 1.35rem; border: 0; border-radius: 2rem; margin-top: 1.15rem }
+    button:hover { text-decoration: underline; text-underline-offset: .2em }
+    a, h2 { color: var(--atlas-accent) }
+    :focus-visible { outline: 3px solid var(--atlas-accent); outline-offset: 4px }
+    section { max-width: 58ch; margin: 2rem auto; padding: 0 1rem }
+    h2 { font-size: 1.5rem; font-weight: normal; margin: 0 0 .45rem }
+    section p + p { margin-top: .85rem }
+    footer { border-top: 1px solid var(--atlas-line); padding-top: 1rem; text-align: center }
+    @media (max-width: 540px) {
+      main { margin-top: 1.45rem }
+      body { font-size: 1.08rem }
+      .label { font-size: .69rem }
+      svg { aspect-ratio: 1.5 }
+    }
+    @media print {
+      :root { --atlas-accent: #693328 !important; --atlas-muted: #444 !important }
+      body, figure { background: white; color: #151515 }
+      main { width: 100%; max-width: 15cm; margin: 0 auto }
+      h1 { font-size: 28pt }
+      svg { aspect-ratio: 2 }
+      #view { transform: none }
+      .caption { padding: .7rem }
+      .question { font-size: 15pt }
+      .caption [hidden], section[hidden] { display: block }
+      #wide { margin-top: 1rem }
+      button, footer { display: none }
+      section { margin: 1rem auto }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="label" data-sv="En tänkt vinterdag · Två utsnitt" data-uk="Уявний зимовий день · Два кадри">An imagined winter day · Two views</div>
+    <h1 data-sv="Den sista metern" data-uk="Останній метр">The last metre</h1>
+  </header>
+  <figure>
+    <!-- Both views use exactly the same drawing. The caption describes the visible part. -->
+    <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#334d68"/><stop offset=".58" stop-color="#8d9eb3"/><stop offset="1" stop-color="#efbca0"/>
+        </linearGradient>
+        <linearGradient id="snow" x2=".2" y2="1">
+          <stop stop-color="#fff5e3"/><stop offset=".52" stop-color="#d5e0e9"/><stop offset="1" stop-color="#a1b9cc"/>
+        </linearGradient>
+        <pattern id="stars" width="270" height="209" patternUnits="userSpaceOnUse" fill="#ffffec">
+          <circle cx="112" cy="5" r="1.5"/><circle cx="187" cy="25" r="1"/><circle cx="242" cy="117" r="1.7"/>
+          <circle cx="19" cy="53" r="1.1"/><circle cx="135" cy="92" r="1"/><circle cx="43" cy="182" r="1.6"/>
+          <circle cx="222" cy="153" r=".8"/><circle cx="78" cy="101" r="1.2"/><circle cx="173" cy="192" r="1.2"/>
+        </pattern>
+        <g id="fir">
+          <path fill="currentColor" d="M0 0l-14 40 7-3-16 29 10-2-19 31 16-3-27 37 37-6v15H6v-15l37 6-27-37 16 3-19-31 10 2L7 37l7 3Z"/>
+          <path d="M0 10l-9 24 11-7 6 3M-4 44l-13 16 15-6 10 3M-8 71l-18 20 24-9 12 3M-9 99l-22 22 17-6 15-2" fill="#cedce6" opacity=".55"/>
+        </g>
+        <g id="house">
+          <path d="M0 28h84v55H0z" fill="currentColor"/>
+          <path d="M-5 28 8 5h64l17 23Z" fill="#293d4d"/>
+          <path d="M-6 26 7 3h66l8 13-65 2-4 8Z" fill="#d2dfeb"/>
+          <path d="M55 0h8v13h-8z" fill="#43586b"/>
+          <path d="M10 38h8v12h-8zm36 0h8v12h-8zm18 20h8v12h-8zm-36 0h8v12h-8z" fill="#ffd69b"/>
+          <path d="M28 38h8v12h-8zm36 0h8v12h-8zM10 58h8v12h-8zm36 0h8v24h-8z" fill="#243f55"/>
+        </g>
+        <g id="birch" fill="none" stroke="#1b374a">
+          <path d="M1 0Q-10-149 1-216T-12-420" stroke-width="23"/>
+          <path d="M-2 0Q-13-149-2-216T-15-420" stroke="#d2d6d1" stroke-width="15"/>
+          <path d="M-6-27l14-3m-20-26 13 3m-10-14 8 2m-5-42 9-2m-17-23 13 2m-8-43 12 2m-3-19 8-1m-15-21 7 2m-4-46 17-2m-17-25 9 2m-7-40 12-1" stroke-width="4"/>
+          <path d="M0-212q-32-90-127-129m63 37-11-46m46 85-80-30M-1-251q68-64 75-153M28-284l85-34 25-43m-46 51 59-4m-85-40 33-37" stroke-width="4"/>
+          <path d="M-90-287l-49 14m75-65-5-55m-29 65-10-38m218 47-5-31m14 37 33 11m-107-2 23-7 28-29" stroke-width="2"/>
+        </g>
+        <g id="leg" stroke="#182f3e" stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M0 0l-4 53h10M-1 0l9 53h6M2 32q0-24 21-26M3 32q-4-24-23-26"/>
+        </g>
+        <g id="arm" stroke="#182f3e" stroke-linecap="round" fill="none">
+          <path d="M0 25V6q0-10 12-10H32q12 0 12 11v18" stroke-width="5"/>
+          <path d="M4 22Q20-1 39 22" stroke-width="3"/>
+        </g>
+      </defs>
+      <g id="view">
+        <path fill="url(#sky)" d="M0 0h1000v256H0z"/>
+        <circle cx="712" cy="82" r="36" fill="#ffdec0" opacity=".14"/>
+        <circle cx="712" cy="82" r="29" fill="#fff0ca"/>
+        <path d="M498 110l190-4 67 5 113-2-106 7zm-378-30 143-4 46 3 98-3-111 10z" fill="#f3d9cd" opacity=".36"/>
+        <path fill="#6e869a" d="M0 157Q91 127 202 174T435 173T646 165T847 146T1000 136V250H0Z"/>
+        <path fill="#536e86" d="M0 184Q205 190 342 159T660 181T1000 155V253H0Z"/>
+        <!-- Windows across the water -->
+        <g color="#774d4e">
+          <use href="#house" transform="translate(145 178) scale(.7)"/>
+          <use href="#house" transform="translate(207 187) scale(.6)" color="#465469"/>
+          <use href="#house" transform="translate(244 169) scale(.77)" color="#937467"/>
+          <use href="#house" transform="translate(663 175) scale(.74)" color="#765a5a"/>
+          <use href="#house" transform="translate(720 185) scale(.64)"/>
+          <use href="#house" transform="translate(780 167) scale(.82)" color="#495e72"/>
+        </g>
+        <path fill="#263e53" d="M729 197v-44l13-55 12 55v44Z"/>
+        <path fill="#fff0c2" d="M738 163q4-7 8 0v15h-8z"/>
+        <path fill="#86a4b9" d="M0 231h1000v80H0z"/>
+        <path fill="#d5e2e8" d="M0 229h1000v4H0zm580 18 257-6-23 5-64 2zm-390-5h155l-45 3zm90 16 147-6 101 5z"/>
+        <path d="M739 233h9l5 8h-18zm-12 13 28 1-16 5z" fill="#ffdbad"/>
+        <g color="#355467">
+          <use href="#fir" transform="translate(57 66) scale(1.45)"/>
+          <use href="#fir" transform="translate(191 118) scale(1.12)"/>
+          <use href="#fir" transform="translate(324 134) scale(.95)"/>
+          <use href="#fir" transform="translate(849 48) scale(1.7)"/>
+          <use href="#fir" transform="translate(945 116) scale(1.1)"/>
+        </g>
+        <g color="#1e3d50">
+          <use href="#fir" transform="translate(127 58) scale(1.76)"/>
+          <use href="#fir" transform="translate(269 151) scale(1)"/>
+          <use href="#fir" transform="translate(810 136) scale(1.13)"/>
+          <use href="#fir" transform="translate(957 44) scale(2)"/>
+        </g>
+        <path d="M0 244Q153 281 265 263T487 268Q601 279 699 266T1000 243V500H0Z" fill="url(#snow)"/>
+        <path d="M0 270 226 292 69 297zm119 48 314-18 285 13-227 13-184-12zm598-32 283-25v20z" fill="#98b0c5"/>
+        <use href="#birch" transform="translate(219 301) rotate(-5)"/>
+        <use href="#birch" transform="translate(847 314) scale(-1 1) rotate(4)"/>
+        <use href="#birch" transform="translate(902 287) scale(.75) rotate(3)"/>
+        <path d="M141 311q74-25 119-8l48 7-85-3zm636 3q56-29 100-4l-38-4zm79-26q50-15 76 1z" fill="#f1f3eb"/>
+        <!-- A dry seat and a bullfinch -->
+        <g transform="translate(500 0)">
+          <path d="M-106 185v72m212-72v72" stroke="#213647" stroke-width="8"/>
+          <use href="#leg" x="-106" y="249"/>
+          <use href="#leg" x="106" y="249"/>
+          <path fill="#733d34" d="M-125 184h250v40h-250zm0 49h250l9 15v7h-268v-7z"/>
+          <path fill="#b6523b" d="M-125 181h250v11h-250zm0 15h250v11h-250zm0 15h250v10h-250zm0 22h250l9 14h-268z"/>
+          <path d="M-125 182h250m-250 15h250m-250 15h250m-250 21h250m-254 6h258m-263 8h268" stroke="#ed9863" stroke-width="2"/>
+          <path d="M-121 179q12-6 54-3l62-2q18-1 28 7h-143zm193 2q20-9 54-3v3z" fill="#fff7eb"/>
+          <use href="#arm" x="-129" y="222"/>
+          <use href="#arm" transform="translate(129 222) scale(-1 1)"/>
+          <path d="M-136 304q17-9 50 0zm115-1 98 2 37-8 19 6-22 4z" fill="#eceeea"/>
+          <g transform="translate(53 179)">
+            <path d="M-5 0v-8M1 0v-8" stroke="#182836" stroke-width="2"/>
+            <path d="M3-17 23-4 10-6 21 0 2-6" fill="#162a3d"/>
+            <path d="M-13-16Q-13-30 0-23Q13-16 4-7Q-12 1-13-16" fill="#ed673f"/>
+            <path d="M-19-16l6-3q3-11 13-4l2 7-9-3-4 5z" fill="#132637"/>
+            <path d="M-2-20Q6-19 13-7L1-10Z" fill="#273749"/>
+            <path d="M1-15l7 2" stroke="#eee3d7" stroke-width="2"/>
+            <circle cx="-8" cy="-21" r="1" fill="#ffebce"/>
+          </g>
+        </g>
+        <path fill="url(#stars)" d="M0 0h1000v325H0z"/>
+        <!-- Snow pushed to the edge of the path -->
+        <path fill="#567189" d="M0 381H1000V500H0Z"/>
+        <path fill="#8ea8bf" d="M0 428 1000 395v7L0 449zm0 38 1000-43v4L0 470zm350 22 650-27v16zm273-50 183-11-42 7z"/>
+        <path fill="#1e374e" opacity=".36" d="M0 408l230-5 124-9 288-3 358-6v21l-150 7-80-4-220 9-54-4-215 13-154-7-127 5z"/>
+        <path fill="#e9f1f1" d="M0 355 68 324l48 9 44-15 52 16 39-2 37 11 66-8 39-17 44 12 29-8 32-1 51 9 52-17 48 10 75-8 27 9 58-5 40-12 71 9 30-7 78 7 22-4v73L0 406Z"/>
+        <path fill="#b8cddd" d="M0 369 61 345l55-12 49 14 49-7 46 16 89-11 52-17 15 8 21-6 29 11 30-15 66 13 48-18 52 11 19-9 69 8 69-5 23 3 87-11 70 14 21-5v56L0 404Z"/>
+        <path fill="#819fba" d="M0 372 56 356l31 12 35-6 41 13 64-9 61 3 8-8 17 2 48-14 31 8 35-18 63 18 21-23 22 14 29-9 79 15 58-11 82 10 50-16 90 9 79-2v47l-103 10-59-5-41 7-75-5-21 6-132-1-72 7-38-6-84 6-57-4-29 9-119-4-55 8-115-8Z"/>
+        <path fill="#577892" d="M45 380l126 12-19 6-56 4zm231 20 90-36-13 18 69-15-38 25zm172-31 31-4 47-8 63 14-50 14zm115 22 70-32 38 5-35 7-14 20zm174-18 90-20 80 7-64 7-20 15z"/>
+        <path d="M0 472 301 460M87 476l172-9m348 7 393-19M733 487l191-10" fill="none" stroke="#bed0dd" stroke-width="2"/>
+      </g>
+    </svg>
+    <figcaption class="caption">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="near">
+          <p data-sv="En domherre sitter på ryggstödet. Sitsen är torr." data-uk="На спинці лавки сидить снігур. Сидіння сухе.">A bullfinch sits on the back of a bench. The seat is dry.</p>
+          <p class="question" data-sv="Ska vi vila här en stund?" data-uk="Відпочинемо тут трохи?">Shall we rest here a while?</p>
+        </div>
+        <div id="wide">
+          <p data-sv="Gångvägen är plogad. Mellan vägen och bänken ligger en snövall." data-uk="Доріжку розчистили. Між нею та лавкою тягнеться сніговий вал.">The path has been cleared. A ridge of snow runs between the path and the bench.</p>
+          <p class="question" data-sv="Hur kommer vi fram med en rullator?" data-uk="Як дістатися до лавки з ходунками?">How would we reach it with a walking frame?</p>
+        </div>
+      </div>
+      <button type="button" aria-expanded="false" aria-controls="wide outside" hidden>
+        <span data-sv="Visa hela bilden" data-uk="Побачити всю картину">See the whole picture</span>
+        <span hidden data-sv="Se bänken på nära håll" data-uk="Роздивитися лавку зблизька">Look closer again</span>
+      </button>
+    </figcaption>
+  </figure>
+  <section id="outside">
+    <h2 data-sv="Prova där du är" data-uk="Спробуйте там, де ви зараз">Try it where you are</h2>
+    <p data-sv="Kanske finns det en öppning i snövallen precis utanför bilden. Vad skulle du vilja se innan du bestämmer dig?" data-uk="Можливо, одразу за краєм малюнка є прохід у снігу. На що ще варто поглянути, перш ніж робити висновок?">There might be a gap just beyond the edge of the picture. What would you want to see before deciding?</p>
+    <p data-sv="Välj en plats där någon har gjort det lättare att vila. Följ vägen dit med blicken eller ta dig dit själv. Vem ser till att vägen är framkomlig? Vem kommer ända fram?" data-uk="Знайдіть місце, де хтось подбав про відпочинок інших. Пройдіть шлях до нього або простежте його поглядом. Хто дбає про цей шлях? Хто може дістатися до кінця?">Find a place where someone has made it easier to rest. Trace the way there, on the ground or with your eyes. Who keeps the way open? Who can get all the way there?</p>
+    <p data-sv="Vad lade du märke till andra gången? Om du kunde ändra en enda liten sak, vad skulle du välja?" data-uk="Що ви помітили вдруге? Якби можна було змінити одну дрібницю, що б ви обрали?">What did you notice the second time? If you could change one small thing, what would it be?</p>
+  </section>
+  <footer>
+    <a href="index.html" data-sv="Till familjeatlasen" data-uk="До сімейного атласу">Back to the family atlas</a>
+    · <a href="https://github.com/mackeymootsa/gaian-chronicle/blob/main/hum/2026-12-12-the-last-metre.md">NoWa Awen</a> · 2026
+  </footer>
+</main>
+<script>
+  const language = document.documentElement.lang;
+  if (language === 'sv' || language === 'uk') {
+    document.querySelectorAll('main [data-sv]').forEach(node => {
+      node.textContent = node.dataset[language];
+    });
+    document.title = document.querySelector('h1').textContent + ' · ' + Atlas.pick(['Family Atlas', 'Familjeatlas', 'Сімейний атлас']);
+  }
+
+  const button = document.querySelector('main button');
+  const view = document.getElementById('view');
+  function showScene(wide) {
+    // Crop the drawing without changing it. The ridge lies below the first frame.
+    view.setAttribute('transform', wide ? 'translate(0 0)' : 'translate(-650 -214) scale(2.3)');
+    document.getElementById('near').hidden = wide;
+    document.getElementById('wide').hidden = !wide;
+    document.getElementById('outside').hidden = !wide;
+    button.firstElementChild.hidden = wide;
+    button.lastElementChild.hidden = !wide;
+    button.setAttribute('aria-expanded', String(wide));
+  }
+  showScene(false);
+  button.hidden = false;
+  button.addEventListener('click', () => showScene(button.getAttribute('aria-expanded') !== 'true'));
+</script>
+</body>
+</html>

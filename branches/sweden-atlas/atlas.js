@@ -24,7 +24,7 @@
     const select=nav.querySelector('#atlas-lang');select.value=lang;
     select.addEventListener('change',()=>{set('swedenLayerLang',select.value);const url=new URL(location.href);url.searchParams.set('lang',select.value);url.searchParams.set('theme',document.documentElement.dataset.theme);location.href=url.href;});
     const btn=nav.querySelector('#atlas-theme');
-    const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';btn.textContent=dark?'☀ '+words[5]:'☾ '+words[6];btn.setAttribute('aria-label',words[4]+': '+(dark?words[5]:words[6]));document.querySelectorAll('a[href]').forEach(a=>{const href=a.getAttribute('href');if(/^(index|explorer|vacation)\.html(?:\?|$)/.test(href))a.href=path(href.split('?')[0]);});};
+    const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';btn.textContent=dark?'☀ '+words[5]:'☾ '+words[6];btn.setAttribute('aria-label',words[4]+': '+(dark?words[5]:words[6]));document.querySelectorAll('a[href]').forEach(a=>{const href=a.getAttribute('href');if(/^(index|explorer|vacation|last-metre)\.html(?:\?|$)/.test(href))a.href=path(href.split('?')[0]);});};
     btn.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;set('swedenAtlasTheme',next);const url=new URL(location.href);url.searchParams.set('theme',next);history.replaceState(null,'',url);sync();});
     sync();
   });
